@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin Dashboard</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header><h1>PINKY Admin Dashboard</h1><a href="{{ url_for('admin_logout') }}">Logout</a></header>
+<main class="section"><h2>Saved Orders</h2>
+{% for order in orders %}
+<article class="review"><h3>Order #{{ order.id }} — {{ order.status }}</h3>
+<p><strong>{{ order.customer }}</strong> | {{ order.phone }}</p><p>{{ order.address }}</p>
+<p>Items: {{ order.items }}</p><p>Total: {{ "{:,}".format(order.total) }} FCFA</p>
+<p>Payment option: {{ order.payment_method }}</p></article>
+{% else %}<p>No orders have been placed yet.</p>{% endfor %}
+</main></body></html>

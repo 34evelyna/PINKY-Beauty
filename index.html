@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PINKY Beauty</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>PINKY Beauty</h1>
+  <nav>
+    <a href="#home">Home</a><a href="#products">Products</a>
+    <a href="#about">About</a><a href="#reviews">Reviews</a>
+    <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h2>Discover Your Beauty</h2>
+  <p>Glow beautifully. Feel confident. Love your skin.</p>
+  <a class="button-link" href="#products">Shop Now</a>
+</section>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}<div class="messages">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+{% endwith %}
+
+<input id="search" class="search" type="search" placeholder="Search products...">
+
+<div class="categories">
+  <button class="filter active" data-category="All" type="button">All</button>
+  <button class="filter" data-category="Skincare" type="button">Skincare</button>
+  <button class="filter" data-category="Makeup" type="button">Makeup</button>
+  <button class="filter" data-category="Body Care" type="button">Body Care</button>
+</div>
+
+<section id="products">
+  <h2>Our Products</h2>
+  <div class="products-grid">
+    {% for product in products %}
+    <article class="product" data-category="{{ product.category }}">
+      <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.description }}</p>
+      <p class="price">{{ "{:,}".format(product.price) }} FCFA</p>
+      <label>Quantity <input class="quantity" type="number" min="1" max="20" value="1"></label>
+      <button class="add-to-cart" type="button" data-id="{{ product.id }}"
+        data-name="{{ product.name }}" data-price="{{ product.price }}">Add to Cart</button>
+      <details><summary>More details</summary><p>Category: {{ product.category }}. Check the product packaging for ingredients and instructions.</p></details>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="about" class="section">
+  <h2>About PINKY Beauty</h2>
+  <p>Beauty products for your everyday self-care.</p>
+</section>
+
+<section id="cart" class="section">
+  <h2>Shopping Cart</h2>
+  <div id="cart-items">Your cart is empty.</div>
+  <h3>Total: <span id="cart-total">0</span> FCFA</h3>
+  <button id="clear-cart" type="button">Clear Cart</button>
+  <button id="checkout-button" type="button">Checkout</button>
+</section>
+
+<section id="checkout-area" class="section" hidden>
+  <h2>Checkout</h2>
+  <h3>Order Summary</h3>
+  <div id="order-details"></div>
+  <h3>Total: <span id="checkout-total">0</span> FCFA</h3>
+  <h3>Customer Information</h3>
+  <form action="{{ url_for('place_order') }}" method="post" id="customer-form">
+    <input name="customer" type="text" placeholder="Full name" required>
+    <input name="phone" type="tel" placeholder="Phone number" required>
+    <textarea name="address" placeholder="Delivery address" required></textarea>
+    <label>Payment option
+      <select name="payment_method">
+        <option>Pay on delivery</option>
+        <option>Mobile Money (demo only)</option>
+      </select>
+    </label>
+    <input type="hidden" name="items" id="order-items">
+    <input type="hidden" name="total" id="order-total">
+    <button type="submit">Place Order</button>
+  </form>
+  <p class="small">Payment is not processed on this learning website yet.</p>
+</section>
+
+<section id="reviews" class="section">
+  <h2>Customer Reviews</h2>
+  <form class="review-form" action="{{ url_for('submit_review') }}" method="post">
+    <input name="customer" placeholder="Your name" required>
+    <select name="product_id">
+      {% for product in products %}<option value="{{ product.id }}">{{ product.name }}</option>{% endfor %}
+    </select>
+    <select name="rating">
+      <option value="5">5 stars</option><option value="4">4 stars</option>
+      <option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option>
+    </select>
+    <textarea name="comment" placeholder="Write a review" required></textarea>
+    <button type="submit">Submit Review</button>
+  </form>
+  {% for review in reviews %}
+  <article class="review">
+    <strong>{{ review.customer }}</strong> — {{ review.rating }}/5
+    <p>{{ review.comment }}</p>
+  </article>
+  {% else %}<p>No reviews yet.</p>{% endfor %}
+</section>
+
+<footer><p>© PINKY Beauty</p><a href="{{ url_for('admin_login') }}">Admin</a></footer>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

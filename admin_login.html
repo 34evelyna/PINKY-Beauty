@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin Login</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="center"><main class="section"><h1>Admin Login</h1>
+{% with messages = get_flashed_messages() %}{% for message in messages %}<p class="messages">{{ message }}</p>{% endfor %}{% endwith %}
+<form method="post"><input name="password" type="password" placeholder="Admin password" required><button type="submit">Login</button></form>
+<p class="small">Local demo password is change-me. Change it before any deployment.</p><a href="{{ url_for('home') }}">Back to store</a>
+</main></body></html>

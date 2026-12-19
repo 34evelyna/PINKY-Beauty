@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Order Confirmation</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="center"><main class="section">
+<h1>Thank you, {{ customer }}!</h1><h2>Order received</h2>
+<p>Your order reference: <strong>#{{ order_id }}</strong></p>
+<p>Total: <strong>{{ "{:,}".format(total) }} FCFA</strong></p>
+<p>Payment choice: {{ payment_method }}</p>
+<p>This learning version records the order but does not collect payment.</p>
+<a class="button-link" href="{{ url_for('home') }}">Return to PINKY Beauty</a>
+</main></body></html>
